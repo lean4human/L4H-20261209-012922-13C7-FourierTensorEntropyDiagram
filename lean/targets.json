@@ -9,5 +9,40 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-012922-13C7-FourierTensorEntropyDiagram",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d_1,d_2\\ge 2$ be integers and write $d=d_1d_2$. For each $n$, let $F_n$ be the normalized cyclic Fourier matrix with entries\n\n$$\n(F_n)_{jk}=n^{-1/2}\\exp(2\\pi i\\,jk/n),\\qquad 0\\le j,k<n.\n$$\n\nFor a unitary overlap matrix $U$, define its full entropy diagram at the fixed orders $\\alpha,\\beta$ by\n\n$$\nD_{\\alpha,\\beta}(U)=\\{(H_\\alpha(p_X^\\rho),H_\\beta(p_Y^\\rho)):\\rho\\succeq 0,\\ \\operatorname{tr}\\rho=1\\},\n$$\n\nwhere $p_X^\\rho(j)=\\rho_{jj}$ and $p_Y^\\rho(k)=(U^*\\rho U)_{kk}$. Is it true for every such factorization and every $\\alpha,\\beta\\in[1/2,\\infty]$ that\n\n$$\nD_{\\alpha,\\beta}(F_d)=D_{\\alpha,\\beta}(F_{d_1}\\otimes F_{d_2})?\n$$",
+          "title": "Abdelkhalek et al.’s Conjecture V.7 on Fourier tensor products and entropy diagrams",
+          "value": "An affirmative answer would allow the full two-measurement entropy diagram in composite dimension to be computed using tensor products of Fourier matrices of smaller orders. A counterexample would show that the change in Fourier matrix can alter which entropy pairs a quantum state can realize."
+        },
+        "zh": {
+          "statement": "设 $d_1,d_2\\ge 2$ 为整数，记 $d=d_1d_2$。对每个 $n$，定义归一化循环傅里叶矩阵 $F_n$，其矩阵元为\n\n$$\n(F_n)_{jk}=n^{-1/2}\\exp(2\\pi i\\,jk/n),\\qquad 0\\le j,k<n.\n$$\n\n对酉重叠矩阵 $U$，给定阶数 $\\alpha,\\beta$ 时的完整熵图定义为\n\n$$\nD_{\\alpha,\\beta}(U)=\\{(H_\\alpha(p_X^\\rho),H_\\beta(p_Y^\\rho)):\\rho\\succeq 0,\\ \\operatorname{tr}\\rho=1\\},\n$$\n\n其中 $p_X^\\rho(j)=\\rho_{jj}$，$p_Y^\\rho(k)=(U^*\\rho U)_{kk}$。对每个这样的分解和每组 $\\alpha,\\beta\\in[1/2,\\infty]$，是否都有\n\n$$\nD_{\\alpha,\\beta}(F_d)=D_{\\alpha,\\beta}(F_{d_1}\\otimes F_{d_2})?\n$$",
+          "title": "Abdelkhalek 等人的猜想 V.7：傅里叶矩阵张量积与完整熵图",
+          "value": "若猜想成立，复合维数下两次测量的完整熵图可通过较小阶傅里叶矩阵的张量积求得。若存在反例，则说明更换傅里叶矩阵会改变某些量子态熵对的可达性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kais Abdelkhalek",
+          "René Schwonnek",
+          "Hans Maassen",
+          "Fabian Furrer",
+          "Jörg Duhme",
+          "Philippe Raynal",
+          "Berthold-Georg Englert",
+          "Reinhard F. Werner"
+        ],
+        "locator": "arXiv:1509.00398v1, §V.E, p. 20, Conjecture V.7 (Decomposition of the Fourier matrix). See §I, p. 3, and §II, pp. 4–5, equations (6), (7) and (9), for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Abdelkhalek et al. proposed Conjecture V.7. Their Corollary IV.2 gives the same Maassen–Uffink contact points for finite abelian Fourier transforms of the same order at finite dual Rényi orders. Their analysis following Corollary IV.4 gives the optimal lower boundary at the dual endpoint orders for all complex Hadamard matrices. Figures 3 and 8 provide Shannon comparisons by numerical sampling.",
+        "revision": "bacd94497f74954229ca7931ca83bf76ce00cb0f",
+        "sha256": "2ff3fafbb049f94593535c6c2ecc7c73c23c411399d4689b1bcb08edf1cdd64e"
+      },
+      "state": "preparing",
+      "target_digest": "43e0ffcc56e417cf601c6117e09c2e7e575025cd25dc988df774ca34e0d4bdda"
+    }
+  }
 }
