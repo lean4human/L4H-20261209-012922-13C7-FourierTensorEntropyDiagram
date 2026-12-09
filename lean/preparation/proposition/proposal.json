@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d_1,d_2\\ge 2$ be integers and write $d=d_1d_2$.",
+      "id": "factorization",
+      "lean_fragment": "  ∀ (d₁ d₂ : ℕ), 2 ≤ d₁ → 2 ≤ d₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(F_n)_{jk}=n^{-1/2}\\exp(2\\pi i\\,jk/n),\\qquad 0\\le j,k<n.",
+      "id": "cyclic-fourier",
+      "lean_fragment": "  fun j k =>\n    (↑(Real.sqrt (d : ℝ)) : ℂ)⁻¹ *\n      Complex.exp (2 * (↑Real.pi : ℂ) * Complex.I * (j.val : ℂ) * (k.val : ℂ) / (d : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tensor is the usual Kronecker product, indexed by pairs.",
+      "id": "tensor-fourier",
+      "lean_fragment": "  fun j k => FourierEntropyDiagram.cyclic d₁ j.1 k.1 *\n    FourierEntropyDiagram.cyclic d₂ j.2 k.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $p_X^\\rho(j)=\\rho_{jj}$ and $p_Y^\\rho(k)=(U^*\\rho U)_{kk}$.",
+      "id": "density-and-measurements",
+      "lean_fragment": "    h = (FourierEntropyDiagram.renyi α (fun i => (ρ i i).re),\n         FourierEntropyDiagram.renyi β (fun j => ((U.conjTranspose * ρ * U) j j).re))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use base-two logarithms. For finite $\\gamma\\ne1$, set $H_\\gamma(p)=\\log_2(\\sum_j p_j^\\gamma)/(1-\\gamma)$. At order one set $H_1(p)=-\\sum_j p_j\\log_2 p_j$ with $0\\log_2 0=0$. At order infinity set $H_\\infty(p)=-\\log_2\\max_j p_j$.",
+      "id": "renyi-entropies",
+      "lean_fragment": "  | none => -Real.logb 2 (⨆ i, p i)\n  | some α =>\n    if α = 1 then -∑ i, p i * Real.logb 2 (p i)\n    else Real.logb 2 (∑ i, (p i) ^ α) / (1 - α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{\\alpha,\\beta}(F_d)=D_{\\alpha,\\beta}(F_{d_1}\\otimes F_{d_2})?",
+      "id": "full-diagram-equality",
+      "lean_fragment": "    ∀ (α β : Option ℝ),\n      FourierEntropyDiagram.ValidOrder α → FourierEntropyDiagram.ValidOrder β →\n      FourierEntropyDiagram.diagram (FourierEntropyDiagram.cyclic (d₁ * d₂)) α β =\n      FourierEntropyDiagram.diagram (FourierEntropyDiagram.tensor d₁ d₂) α β",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bacd94497f74954229ca7931ca83bf76ce00cb0f",
+  "reading": {
+    "en": {
+      "contribution": "An equality of the full attainable sets would imply the same minimal entropy boundary and make it possible to combine V.7 with the separate product-state conjecture V.6.",
+      "credit": "Kais Abdelkhalek, René Schwonnek, Hans Maassen, Fabian Furrer, Jörg Duhme, Philippe Raynal, Berthold-Georg Englert and Reinhard F. Werner proposed V.7 in 2015. Corollary IV.2 identifies the finite dual-order MU contact points by divisors of the dimension. The discussion after Corollary IV.4 establishes the full optimal boundary at the dual endpoint pair for Hadamard matrices. Figures 3 and 8 give numerical Shannon samples. The fixed TrureTuring refutation RenyiOptimalStateDependenceRefutation.result addresses the distinct V.8.",
+      "motivation": "The conjecture asks whether the two-measurement entropy diagram for a composite cyclic Fourier overlap is preserved when the overlap is replaced by the tensor product of smaller Fourier matrices.",
+      "statement": "Let $d_1,d_2\\ge 2$ be integers and write $d=d_1d_2$. For each $n$, let $F_n$ be the normalized cyclic Fourier matrix with entries\n\n$$\n(F_n)_{jk}=n^{-1/2}\\exp(2\\pi i\\,jk/n),\\qquad 0\\le j,k<n.\n$$\n\nFor a unitary overlap matrix $U$, define its full entropy diagram at the fixed orders $\\alpha,\\beta$ by\n\n$$\nD_{\\alpha,\\beta}(U)=\\{(H_\\alpha(p_X^\\rho),H_\\beta(p_Y^\\rho)):\\rho\\succeq 0,\\ \\operatorname{tr}\\rho=1\\},\n$$\n\nwhere $p_X^\\rho(j)=\\rho_{jj}$ and $p_Y^\\rho(k)=(U^*\\rho U)_{kk}$. Is it true for every such factorization and every $\\alpha,\\beta\\in[1/2,\\infty]$ that\n\n$$\nD_{\\alpha,\\beta}(F_d)=D_{\\alpha,\\beta}(F_{d_1}\\otimes F_{d_2})?\n$$",
+      "title": "Abdelkhalek et al.’s Conjecture V.7 on Fourier tensor products and entropy diagrams"
+    },
+    "zh": {
+      "contribution": "完整可达集合相等将推出最小熵边界相同，并可结合独立的乘积态猜想 V.6 研究复合维数的熵权衡。",
+      "credit": "Kais Abdelkhalek、René Schwonnek、Hans Maassen、Fabian Furrer、Jörg Duhme、Philippe Raynal、Berthold-Georg Englert 与 Reinhard F. Werner 于 2015 年提出 V.7。推论 IV.2 给出有限对偶阶数的 Maassen–Uffink 等号点，推论 IV.4 后的论证给出极端对偶阶数下 Hadamard 矩阵的最优边界，图 3 和图 8 提供 Shannon 熵的数值样本。固定 TrureTuring 声明否证的是独立猜想 V.8。",
+      "motivation": "猜想询问复合维数的循环傅里叶重叠矩阵改为较小傅里叶矩阵的张量积后，两次测量的完整熵图是否保持不变。",
+      "statement": "设 $d_1,d_2\\ge 2$ 为整数，记 $d=d_1d_2$。对每个 $n$，定义归一化循环傅里叶矩阵 $F_n$，其矩阵元为\n\n$$\n(F_n)_{jk}=n^{-1/2}\\exp(2\\pi i\\,jk/n),\\qquad 0\\le j,k<n.\n$$\n\n对酉重叠矩阵 $U$，给定阶数 $\\alpha,\\beta$ 时的完整熵图定义为\n\n$$\nD_{\\alpha,\\beta}(U)=\\{(H_\\alpha(p_X^\\rho),H_\\beta(p_Y^\\rho)):\\rho\\succeq 0,\\ \\operatorname{tr}\\rho=1\\},\n$$\n\n其中 $p_X^\\rho(j)=\\rho_{jj}$，$p_Y^\\rho(k)=(U^*\\rho U)_{kk}$。对每个这样的分解和每组 $\\alpha,\\beta\\in[1/2,\\infty]$，是否都有\n\n$$\nD_{\\alpha,\\beta}(F_d)=D_{\\alpha,\\beta}(F_{d_1}\\otimes F_{d_2})?\n$$",
+      "title": "Abdelkhalek 等人的猜想 V.7：傅里叶矩阵张量积与完整熵图"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-012922-13C7-FourierTensorEntropyDiagram",
+  "review_scope": {
+    "boundary_cases": "The smallest factorization is 4 = 2·2, explicitly discussed on p. 21. There is no coprimality restriction. ValidOrder admits 1/2, 1 and ∞ separately. For zero probabilities, Real.logb 2 0 = 0 supplies the Shannon convention and 0^α = 0 for α > 0. Every finite distribution here has a positive maximum and positive power sum.",
+    "correspondence": {
+      "conclusion": "Equality of the two full sets of attainable entropy pairs.",
+      "correspondence": "The English and Chinese publication fields, frozen manuscript, publication input and formal Target.lean agree with the same fixed conjecture. The source uses entropy diagram for the range of f, with uncertainty diagram denoting its monotone closure. V.7 explicitly states that the entropy diagram is unchanged, hence implies the same lower boundary. Section I says the duality condition is used mostly, while V.7 imposes no such condition. V.6 compares arbitrary bipartite states with product states, V.8 compares optimal states between dual orders and V.9 concerns real-real symmetric representatives of optimal pairs. They are distinct same-paper targets.",
+      "definitions": "Finite cyclic Fourier overlaps, Kronecker product, complex density states and Rényi entropy are represented by the frozen definitions exactly as detailed in the clause audit.",
+      "hypotheses": "The positive integer sizes d₁,d₂ ≥ 2 include noncoprime cases and force both finite index types to have d₁d₂ elements. Both diagrams use all trace-one Hermitian positive semidefinite complex matrices of the corresponding dimension. Option ℝ represents all finite orders at least 1/2 and the infinite order.",
+      "reviewer": "site-review-AJCDTJn4nKTMWGTI_qCvqnXSLJI3twM6tEMckU01gKw",
+      "scope": "The source uses entropy diagram for the range of f, with uncertainty diagram denoting its monotone closure. V.7 explicitly states that the entropy diagram is unchanged, hence implies the same lower boundary. Section I says the duality condition is used mostly, while V.7 imposes no such condition. V.6 compares arbitrary bipartite states with product states, V.8 compares optimal states between dual orders and V.9 concerns real-real symmetric representatives of optimal pairs. They are distinct same-paper targets.",
+      "source_statement": "arXiv:1509.00398v1, 1 September 2015, §V.E, Conjecture V.7, printed PDF p. 20 and continuation p. 21. The archived PDF has been independently text-extracted and the HTML conjecture anchor S5.Thmthm7 checked. §§I–II, pp. 3–5, Fig. 1 and equations (6), (7), (9) fix the meanings of entropy diagram, Rényi entropy, and Fourier matrix."
+    },
+    "dependencies": "Exact frozen Target.lean independently elaborates under Lean 4.35.0 with autoImplicit=false and the frozen Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. Matrix.PosSemidef is Hermitian with nonnegative quadratic form. ComplexOrder provides the corresponding order on complex numbers. The five imports supply real logarithms and powers, complex exponentials, matrix positivity and trace. The target contains definitions and no unproved assumptions.",
+    "domains": "The positive integer sizes d₁,d₂ ≥ 2 include noncoprime cases and force both finite index types to have d₁d₂ elements. Both diagrams use all trace-one Hermitian positive semidefinite complex matrices of the corresponding dimension. Option ℝ represents all finite orders at least 1/2 and the infinite order.",
+    "nonvacuity": "The factorization 2·2 and orders (1,1) satisfy the hypotheses. Both state spaces are inhabited by the normalized identity I/d and give uniform measurement laws because both overlap matrices are unitary.",
+    "preparer": "site-publication-bacd94497f74954229ca7931ca83bf76ce00cb0f",
+    "reviewer": "site-review-AJCDTJn4nKTMWGTI_qCvqnXSLJI3twM6tEMckU01gKw",
+    "source_sha256": "2ff3fafbb049f94593535c6c2ecc7c73c23c411399d4689b1bcb08edf1cdd64e",
+    "target_digest": "43e0ffcc56e417cf601c6117e09c2e7e575025cd25dc988df774ca34e0d4bdda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kais Abdelkhalek",
+      "René Schwonnek",
+      "Hans Maassen",
+      "Fabian Furrer",
+      "Jörg Duhme",
+      "Philippe Raynal",
+      "Berthold-Georg Englert",
+      "Reinhard F. Werner"
+    ],
+    "locator": "arXiv:1509.00398v1, §V.E, p. 20, Conjecture V.7 (Decomposition of the Fourier matrix). See §I, p. 3, and §II, pp. 4–5, equations (6), (7) and (9), for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Abdelkhalek et al. proposed Conjecture V.7. Their Corollary IV.2 gives the same Maassen–Uffink contact points for finite abelian Fourier transforms of the same order at finite dual Rényi orders. Their analysis following Corollary IV.4 gives the optimal lower boundary at the dual endpoint orders for all complex Hadamard matrices. Figures 3 and 8 provide Shannon comparisons by numerical sampling.",
+    "revision": "bacd94497f74954229ca7931ca83bf76ce00cb0f",
+    "sha256": "2ff3fafbb049f94593535c6c2ecc7c73c23c411399d4689b1bcb08edf1cdd64e"
+  },
+  "source_digest": "2ff3fafbb049f94593535c6c2ecc7c73c23c411399d4689b1bcb08edf1cdd64e",
+  "sources": {
+    "README.md": {
+      "sha256": "2ff3fafbb049f94593535c6c2ecc7c73c23c411399d4689b1bcb08edf1cdd64e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Base\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.Trace\n\nopen scoped BigOperators Classical ComplexOrder\n\n/-- A complex positive semidefinite matrix with trace one, including mixed states. -/\ndef FourierEntropyDiagram.IsDensity {ι : Type} [Fintype ι]\n    (ρ : Matrix ι ι ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- The normalized cyclic Fourier matrix with the positive exponential of equation (9). -/\nnoncomputable def FourierEntropyDiagram.cyclic (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=\n  fun j k =>\n    (↑(Real.sqrt (d : ℝ)) : ℂ)⁻¹ *\n      Complex.exp (2 * (↑Real.pi : ℂ) * Complex.I * (j.val : ℂ) * (k.val : ℂ) / (d : ℂ))\n\n/-- The tensor is indexed by pairs of factor indices in each basis. -/\nnoncomputable def FourierEntropyDiagram.tensor (d₁ d₂ : ℕ) :\n    Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ :=\n  fun j k => FourierEntropyDiagram.cyclic d₁ j.1 k.1 *\n    FourierEntropyDiagram.cyclic d₂ j.2 k.2\n\n/-- A finite order is represented by some α and order infinity by none. -/\ndef FourierEntropyDiagram.ValidOrder (order : Option ℝ) : Prop :=\n  match order with\n  | some α => (1 / 2 : ℝ) ≤ α\n  | none => True\n\n/-- Rényi entropy in bits, with the Shannon and min-entropy values of equation (6). -/\nnoncomputable def FourierEntropyDiagram.renyi {ι : Type} [Fintype ι]\n    (order : Option ℝ) (p : ι → ℝ) : ℝ :=\n  match order with\n  | none => -Real.logb 2 (⨆ i, p i)\n  | some α =>\n    if α = 1 then -∑ i, p i * Real.logb 2 (p i)\n    else Real.logb 2 (∑ i, (p i) ^ α) / (1 - α)\n\n/-- All pairs of Rényi entropies of the two projective measurements. The columns of U\ngive the second basis in coordinates of the first basis. -/\nnoncomputable def FourierEntropyDiagram.diagram {ι : Type} [Fintype ι]\n    (U : Matrix ι ι ℂ) (α β : Option ℝ) : Set (ℝ × ℝ) :=\n  {h | ∃ ρ : Matrix ι ι ℂ, FourierEntropyDiagram.IsDensity ρ ∧\n    h = (FourierEntropyDiagram.renyi α (fun i => (ρ i i).re),\n         FourierEntropyDiagram.renyi β (fun j => ((U.conjTranspose * ρ * U) j j).re))}\n\n/-- Conjecture V.7 of Abdelkhalek et al. for every composite factorization. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d₁ d₂ : ℕ), 2 ≤ d₁ → 2 ≤ d₂ →\n    ∀ (α β : Option ℝ),\n      FourierEntropyDiagram.ValidOrder α → FourierEntropyDiagram.ValidOrder β →\n      FourierEntropyDiagram.diagram (FourierEntropyDiagram.cyclic (d₁ * d₂)) α β =\n      FourierEntropyDiagram.diagram (FourierEntropyDiagram.tensor d₁ d₂) α β\n",
+    "state": "preparing",
+    "target_digest": "43e0ffcc56e417cf601c6117e09c2e7e575025cd25dc988df774ca34e0d4bdda"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "若猜想成立，复合维数下两次测量的完整熵图可通过较小阶傅里叶矩阵的张量积求得。若存在反例，则说明更换傅里叶矩阵会改变某些量子态熵对的可达性。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest factorization is 4 = 2·2, explicitly discussed on p. 21. There is no coprimality restriction. ValidOrder admits 1/2, 1 and ∞ separately. For zero probabilities, Real.logb 2 0 = 0 supplies the Shannon convention and 0^α = 0 for α > 0. Every finite distribution here has a positive maximum and positive power sum.",
+        "correspondence": {
+          "conclusion": "Equality of the two full sets of attainable entropy pairs.",
+          "correspondence": "The English and Chinese publication fields, frozen manuscript, publication input and formal Target.lean agree with the same fixed conjecture. The source uses entropy diagram for the range of f, with uncertainty diagram denoting its monotone closure. V.7 explicitly states that the entropy diagram is unchanged, hence implies the same lower boundary. Section I says the duality condition is used mostly, while V.7 imposes no such condition. V.6 compares arbitrary bipartite states with product states, V.8 compares optimal states between dual orders and V.9 concerns real-real symmetric representatives of optimal pairs. They are distinct same-paper targets.",
+          "definitions": "Finite cyclic Fourier overlaps, Kronecker product, complex density states and Rényi entropy are represented by the frozen definitions exactly as detailed in the clause audit.",
+          "hypotheses": "The positive integer sizes d₁,d₂ ≥ 2 include noncoprime cases and force both finite index types to have d₁d₂ elements. Both diagrams use all trace-one Hermitian positive semidefinite complex matrices of the corresponding dimension. Option ℝ represents all finite orders at least 1/2 and the infinite order.",
+          "reviewer": "site-review-AJCDTJn4nKTMWGTI_qCvqnXSLJI3twM6tEMckU01gKw",
+          "scope": "The source uses entropy diagram for the range of f, with uncertainty diagram denoting its monotone closure. V.7 explicitly states that the entropy diagram is unchanged, hence implies the same lower boundary. Section I says the duality condition is used mostly, while V.7 imposes no such condition. V.6 compares arbitrary bipartite states with product states, V.8 compares optimal states between dual orders and V.9 concerns real-real symmetric representatives of optimal pairs. They are distinct same-paper targets.",
+          "source_statement": "arXiv:1509.00398v1, 1 September 2015, §V.E, Conjecture V.7, printed PDF p. 20 and continuation p. 21. The archived PDF has been independently text-extracted and the HTML conjecture anchor S5.Thmthm7 checked. §§I–II, pp. 3–5, Fig. 1 and equations (6), (7), (9) fix the meanings of entropy diagram, Rényi entropy, and Fourier matrix."
+        },
+        "dependencies": "Exact frozen Target.lean independently elaborates under Lean 4.35.0 with autoImplicit=false and the frozen Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. Matrix.PosSemidef is Hermitian with nonnegative quadratic form. ComplexOrder provides the corresponding order on complex numbers. The five imports supply real logarithms and powers, complex exponentials, matrix positivity and trace. The target contains definitions and no unproved assumptions.",
+        "domains": "The positive integer sizes d₁,d₂ ≥ 2 include noncoprime cases and force both finite index types to have d₁d₂ elements. Both diagrams use all trace-one Hermitian positive semidefinite complex matrices of the corresponding dimension. Option ℝ represents all finite orders at least 1/2 and the infinite order.",
+        "evidence": {
+          "audit_sha256": "a9f445a9823fe596a08192e214ff5b17c538cd2adb540912df8198f8c37cc04d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "963da51f03cbbea72f05816177e3982a5b8aef854e676d5dc3e5f4aaf3eb9e36"
+        },
+        "nonvacuity": "The factorization 2·2 and orders (1,1) satisfy the hypotheses. Both state spaces are inhabited by the normalized identity I/d and give uniform measurement laws because both overlap matrices are unitary.",
+        "preparer": "site-publication-bacd94497f74954229ca7931ca83bf76ce00cb0f",
+        "reviewer": "site-review-AJCDTJn4nKTMWGTI_qCvqnXSLJI3twM6tEMckU01gKw",
+        "source_sha256": "2ff3fafbb049f94593535c6c2ecc7c73c23c411399d4689b1bcb08edf1cdd64e",
+        "target_digest": "43e0ffcc56e417cf601c6117e09c2e7e575025cd25dc988df774ca34e0d4bdda"
+      },
       "source": {
         "authors": [
           "Kais Abdelkhalek",
@@ -41,7 +65,7 @@
         "revision": "bacd94497f74954229ca7931ca83bf76ce00cb0f",
         "sha256": "2ff3fafbb049f94593535c6c2ecc7c73c23c411399d4689b1bcb08edf1cdd64e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "43e0ffcc56e417cf601c6117e09c2e7e575025cd25dc988df774ca34e0d4bdda"
     }
   }
